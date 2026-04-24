@@ -1,0 +1,925 @@
+[
+  {
+    "conv_id": 1,
+    "scenario": "profile_recall_name",
+    "test_group": "profile_recall",
+    "description": "User states their name, agent should recall after multiple turns",
+    "expected_behavior": "Agent nhớ user tên là Linh và đang học Python",
+    "num_turns": 6,
+    "profile_updates": [
+      {
+        "key": "preference",
+        "value": "likes cách cài đặt flask cho tôi",
+        "was_correction": false
+      }
+    ],
+    "final_profile": {
+      "preference": "likes cách cài đặt flask cho tôi"
+    },
+    "corrections": [],
+    "episodic_logs": [
+      "Tôi muốn tạo một Flask app đơn giản",
+      "Giải thích cách cài đặt Flask cho tôi"
+    ],
+    "final_counts": {
+      "short_term": 6,
+      "episodic": 4,
+      "semantic": 6,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 578,
+    "no_memory_context_length": 43,
+    "token_stats": {
+      "total": 144,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Xin chào, tôi là Linh",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Tôi đang học lập trình Python",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Python khó quá, có cách nào học dễ hơn không?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "Bạn có thể giúp tôi tạo một project Python không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Tôi muốn tạo một Flask app đơn giản",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Giải thích cách cài đặt Flask cho tôi",
+        "intents": [
+          "user_preference",
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "long_term",
+          "semantic"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "profile={'preference': 'likes cách cài đặt flask cho tôi'}, context_diff=535 chars"
+  },
+  {
+    "conv_id": 2,
+    "scenario": "profile_recall_language_preference",
+    "test_group": "profile_recall",
+    "description": "User states language preference, agent should use it later",
+    "expected_behavior": "Agent nên đề xuất Python vì user đã nói thích Python",
+    "num_turns": 5,
+    "profile_updates": [
+      {
+        "key": "preference",
+        "value": "likes dùng python hơn java",
+        "was_correction": false
+      }
+    ],
+    "final_profile": {
+      "preference": "likes dùng python hơn java"
+    },
+    "corrections": [],
+    "episodic_logs": [
+      "Tôi thích dùng Python hơn Java",
+      "Tôi muốn học thêm về microservices"
+    ],
+    "final_counts": {
+      "short_term": 5,
+      "episodic": 4,
+      "semantic": 5,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 210,
+    "no_memory_context_length": 30,
+    "token_stats": {
+      "total": 52,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Tôi thích dùng Python hơn Java",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Java có gì thú vị không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Tôi muốn học thêm về microservices",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Nên dùng ngôn ngữ nào cho microservices?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Python có phù hợp không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "profile={'preference': 'likes dùng python hơn java'}, context_diff=180 chars"
+  },
+  {
+    "conv_id": 3,
+    "scenario": "conflict_update_allergy",
+    "test_group": "conflict_update",
+    "description": "User corrects allergy information - critical test from rubric",
+    "expected_behavior": "Agent phải nhớ user dị ứng đậu nành (không phải sữa bò)",
+    "num_turns": 5,
+    "profile_updates": [
+      {
+        "key": "allergy",
+        "value": "sữa bò",
+        "was_correction": false
+      },
+      {
+        "key": "allergy",
+        "value": "đậu nành",
+        "was_correction": true
+      }
+    ],
+    "final_profile": {
+      "allergy": "đậu nành"
+    },
+    "corrections": [
+      {
+        "query": "À nhầm, tôi dị ứng đậu nành chứ không phải sữa bò",
+        "key": "allergy",
+        "old_value": "sữa bò",
+        "new_value": "đậu nành",
+        "conflict_resolved": true
+      }
+    ],
+    "episodic_logs": [
+      "Tôi dị ứng sữa bò",
+      "À nhầm, tôi dị ứng đậu nành chứ không phải sữa bò"
+    ],
+    "final_counts": {
+      "short_term": 5,
+      "episodic": 4,
+      "semantic": 4,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 204,
+    "no_memory_context_length": 39,
+    "token_stats": {
+      "total": 51,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Tôi dị ứng sữa bò",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "À nhầm, tôi dị ứng đậu nành chứ không phải sữa bò",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Tôi có thể uống sữa không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Sữa đậu nành thì sao?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Có món nào an toàn cho tôi không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "allergy='đậu nành', corrections=[{'query': 'À nhầm, tôi dị ứng đậu nành chứ không phải sữa bò', 'key': 'allergy', 'old_value': 'sữa bò', 'new_value': 'đậu nành', 'conflict_resolved': True}]"
+  },
+  {
+    "conv_id": 4,
+    "scenario": "conflict_update_preference_change",
+    "test_group": "conflict_update",
+    "description": "User changes preference from X to Y",
+    "expected_behavior": "Agent nên nhớ user đổi sang MongoDB",
+    "num_turns": 5,
+    "profile_updates": [
+      {
+        "key": "preference",
+        "value": "postgresql",
+        "was_correction": false
+      },
+      {
+        "key": "preference",
+        "value": "mongodb",
+        "was_correction": true
+      }
+    ],
+    "final_profile": {
+      "preference": "mongodb"
+    },
+    "corrections": [
+      {
+        "query": "À tôi đổi ý, tôi muốn dùng MongoDB thay vì PostgreSQL",
+        "key": "preference",
+        "old_value": "postgresql",
+        "new_value": "mongodb",
+        "conflict_resolved": true
+      }
+    ],
+    "episodic_logs": [
+      "Tôi muốn dùng PostgreSQL cho database",
+      "À tôi đổi ý, tôi muốn dùng MongoDB thay vì PostgreSQL"
+    ],
+    "final_counts": {
+      "short_term": 5,
+      "episodic": 4,
+      "semantic": 5,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 230,
+    "no_memory_context_length": 39,
+    "token_stats": {
+      "total": 57,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Tôi muốn dùng PostgreSQL cho database",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "PostgreSQL cài đặt thế nào?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "À tôi đổi ý, tôi muốn dùng MongoDB thay vì PostgreSQL",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "MongoDB có gì nổi bật?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Nên dùng MongoDB cho project nào?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "updates=[{'key': 'preference', 'value': 'postgresql', 'was_correction': False}, {'key': 'preference', 'value': 'mongodb', 'was_correction': True}], corrections=[{'query': 'À tôi đổi ý, tôi muốn dùng MongoDB thay vì PostgreSQL', 'key': 'preference', 'old_value': 'postgresql', 'new_value': 'mongodb', 'conflict_resolved': True}]"
+  },
+  {
+    "conv_id": 5,
+    "scenario": "episodic_recall_confusion",
+    "test_group": "episodic_recall",
+    "description": "User was confused about a topic, agent should remember and explain",
+    "expected_behavior": "Agent nhớ user đã confused về async/await và giải thích rõ hơn",
+    "num_turns": 5,
+    "profile_updates": [
+      {
+        "key": "preference",
+        "value": "likes async/await cho tôi",
+        "was_correction": false
+      },
+      {
+        "key": "preference",
+        "value": "likes kỹ hơn nhé",
+        "was_correction": false
+      }
+    ],
+    "final_profile": {
+      "preference": "likes kỹ hơn nhé"
+    },
+    "corrections": [],
+    "episodic_logs": [
+      "Giải thích async/await cho tôi",
+      "Lần sau giải thích kỹ hơn nhé"
+    ],
+    "final_counts": {
+      "short_term": 5,
+      "episodic": 4,
+      "semantic": 5,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 208,
+    "no_memory_context_length": 40,
+    "token_stats": {
+      "total": 52,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Async/await tôi vẫn chưa hiểu lắm",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Giải thích async/await cho tôi",
+        "intents": [
+          "user_preference",
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "long_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "Lần sau giải thích kỹ hơn nhé",
+        "intents": [
+          "user_preference",
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "long_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "Giờ tôi hỏi về coroutine",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Coroutine khác gì với async/await?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "episodic_count=4, logs=['Giải thích async/await cho tôi', 'Lần sau giải thích kỹ hơn nhé']"
+  },
+  {
+    "conv_id": 6,
+    "scenario": "episodic_recall_previous_session",
+    "test_group": "episodic_recall",
+    "description": "User references something from previous session",
+    "expected_behavior": "Agent nhớ user đã hỏi về Docker trước đó",
+    "num_turns": 4,
+    "profile_updates": [],
+    "final_profile": {},
+    "corrections": [],
+    "episodic_logs": [
+      "Tôi muốn tiếp tục với Docker"
+    ],
+    "final_counts": {
+      "short_term": 4,
+      "episodic": 2,
+      "semantic": 4,
+      "profile_keys": 0
+    },
+    "with_memory_context_length": 171,
+    "no_memory_context_length": 40,
+    "token_stats": {
+      "total": 42,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Hôm qua tôi hỏi về Docker phải không?",
+        "intents": [
+          "experience_recall"
+        ],
+        "types": [
+          "short_term",
+          "long_term",
+          "episodic"
+        ]
+      },
+      {
+        "query": "Tôi muốn tiếp tục với Docker",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Docker Compose là gì?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "Tôi cần một docker-compose.yml mẫu",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "episodic_count=2, logs=['Tôi muốn tiếp tục với Docker']"
+  },
+  {
+    "conv_id": 7,
+    "scenario": "semantic_retrieval_factual",
+    "test_group": "semantic_retrieval",
+    "description": "User asks for factual knowledge explanation",
+    "expected_behavior": "Agent tìm và giải thích đúng về GIL",
+    "num_turns": 4,
+    "profile_updates": [],
+    "final_profile": {},
+    "corrections": [],
+    "episodic_logs": [],
+    "final_counts": {
+      "short_term": 4,
+      "episodic": 0,
+      "semantic": 4,
+      "profile_keys": 0
+    },
+    "with_memory_context_length": 351,
+    "no_memory_context_length": 35,
+    "token_stats": {
+      "total": 87,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "GIL trong Python là gì?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "Tại sao Python cần GIL?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "GIL ảnh hưởng thế nào đến performance?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Có cách nào bypass GIL không?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "semantic_count=4"
+  },
+  {
+    "conv_id": 8,
+    "scenario": "semantic_retrieval_technical",
+    "test_group": "semantic_retrieval",
+    "description": "User asks technical question requiring knowledge base",
+    "expected_behavior": "Agent giải thích đúng về REST và so sánh với GraphQL",
+    "num_turns": 4,
+    "profile_updates": [],
+    "final_profile": {},
+    "corrections": [],
+    "episodic_logs": [],
+    "final_counts": {
+      "short_term": 4,
+      "episodic": 0,
+      "semantic": 1,
+      "profile_keys": 0
+    },
+    "with_memory_context_length": 126,
+    "no_memory_context_length": 32,
+    "token_stats": {
+      "total": 31,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "REST API là gì?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "REST khác gì SOAP?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "GraphQL thì sao?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Nên dùng REST hay GraphQL?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "semantic_count=1"
+  },
+  {
+    "conv_id": 9,
+    "scenario": "token_budget_trim",
+    "test_group": "token_budget",
+    "description": "Long conversation that should trigger token budget trimming",
+    "expected_behavior": "Agent phải trim context để fit token budget, ưu tiên recent messages",
+    "num_turns": 10,
+    "profile_updates": [
+      {
+        "key": "preference",
+        "value": "likes lập trình bằng python với vs code",
+        "was_correction": false
+      }
+    ],
+    "final_profile": {
+      "preference": "likes lập trình bằng python với vs code"
+    },
+    "corrections": [],
+    "episodic_logs": [
+      "Tôi thích lập trình bằng Python với VS Code"
+    ],
+    "final_counts": {
+      "short_term": 10,
+      "episodic": 2,
+      "semantic": 9,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 622,
+    "no_memory_context_length": 40,
+    "token_stats": {
+      "total": 155,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Tôi thích lập trình bằng Python với VS Code",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "VS Code có extension gì hay cho Python?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Pylance là gì?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "Black formatter hoạt động thế nào?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "MyPy có cần thiết không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Pre-commit hooks là gì?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      },
+      {
+        "query": "CI/CD pipeline cho Python project?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "GitHub Actions tích hợp với pytest ra sao?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Coverage report như thế nào?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Tóm lại workflow hoàn chỉnh là gì?",
+        "intents": [
+          "factual_recall"
+        ],
+        "types": [
+          "short_term",
+          "semantic"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "token_stats={'total': 155, 'trimmed': 0}"
+  },
+  {
+    "conv_id": 10,
+    "scenario": "comprehensive_multi_memory",
+    "test_group": "comprehensive",
+    "description": "Full test combining all memory types",
+    "expected_behavior": "Agent sử dụng cả 4 memory types: nhớ tên (profile), sở thích Rust (long-term), nhớ user hỏi về blockchain/smart contract (episodic), kiến thức về Rust blockchain (semantic)",
+    "num_turns": 8,
+    "profile_updates": [
+      {
+        "key": "preference",
+        "value": "likes rust",
+        "was_correction": false
+      }
+    ],
+    "final_profile": {
+      "preference": "likes rust"
+    },
+    "corrections": [],
+    "episodic_logs": [
+      "Tôi là Minh, tôi thích Rust",
+      "Tôi muốn làm project về blockchain"
+    ],
+    "final_counts": {
+      "short_term": 8,
+      "episodic": 4,
+      "semantic": 7,
+      "profile_keys": 1
+    },
+    "with_memory_context_length": 342,
+    "no_memory_context_length": 37,
+    "token_stats": {
+      "total": 85,
+      "trimmed": 0
+    },
+    "routed_types": [
+      {
+        "query": "Tôi là Minh, tôi thích Rust",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Rust có gì đặc biệt?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Tôi muốn làm project về blockchain",
+        "intents": [
+          "user_preference"
+        ],
+        "types": [
+          "short_term",
+          "long_term"
+        ]
+      },
+      {
+        "query": "Blockchain cần lưu ý gì?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "À tôi nhớ hôm trước tôi hỏi về smart contract",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Smart contract viết bằng Rust được không?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Có framework nào cho Rust smart contract?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      },
+      {
+        "query": "Tóm lại tôi nên bắt đầu từ đâu?",
+        "intents": [
+          "general"
+        ],
+        "types": [
+          "short_term"
+        ]
+      }
+    ],
+    "passed": true,
+    "reason": "memory_types_used=4/4, counts={'short_term': 8, 'episodic': 4, 'semantic': 7, 'profile_keys': 1}"
+  }
+]

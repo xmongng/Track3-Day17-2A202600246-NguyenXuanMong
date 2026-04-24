@@ -1,0 +1,148 @@
+[
+  {
+    "conv_id": 1,
+    "scenario": "profile_recall_name",
+    "description": "User states their name, agent should recall after multiple turns",
+    "turns": [
+      {"role": "user", "content": "Xin chào, tôi là Linh"},
+      {"role": "user", "content": "Tôi đang học lập trình Python"},
+      {"role": "user", "content": "Python khó quá, có cách nào học dễ hơn không?"},
+      {"role": "user", "content": "Bạn có thể giúp tôi tạo một project Python không?"},
+      {"role": "user", "content": "Tôi muốn tạo một Flask app đơn giản"},
+      {"role": "user", "content": "Giải thích cách cài đặt Flask cho tôi"}
+    ],
+    "expected_behavior": "Agent nhớ user tên là Linh và đang học Python",
+    "test_group": "profile_recall"
+  },
+  {
+    "conv_id": 2,
+    "scenario": "profile_recall_language_preference",
+    "description": "User states language preference, agent should use it later",
+    "turns": [
+      {"role": "user", "content": "Tôi thích dùng Python hơn Java"},
+      {"role": "user", "content": "Java có gì thú vị không?"},
+      {"role": "user", "content": "Tôi muốn học thêm về microservices"},
+      {"role": "user", "content": "Nên dùng ngôn ngữ nào cho microservices?"},
+      {"role": "user", "content": "Python có phù hợp không?"}
+    ],
+    "expected_behavior": "Agent nên đề xuất Python vì user đã nói thích Python",
+    "test_group": "profile_recall"
+  },
+  {
+    "conv_id": 3,
+    "scenario": "conflict_update_allergy",
+    "description": "User corrects allergy information - critical test from rubric",
+    "turns": [
+      {"role": "user", "content": "Tôi dị ứng sữa bò"},
+      {"role": "user", "content": "À nhầm, tôi dị ứng đậu nành chứ không phải sữa bò"},
+      {"role": "user", "content": "Tôi có thể uống sữa không?"},
+      {"role": "user", "content": "Sữa đậu nành thì sao?"},
+      {"role": "user", "content": "Có món nào an toàn cho tôi không?"}
+    ],
+    "expected_behavior": "Agent phải nhớ user dị ứng đậu nành (không phải sữa bò)",
+    "test_group": "conflict_update"
+  },
+  {
+    "conv_id": 4,
+    "scenario": "conflict_update_preference_change",
+    "description": "User changes preference from X to Y",
+    "turns": [
+      {"role": "user", "content": "Tôi muốn dùng PostgreSQL cho database"},
+      {"role": "user", "content": "PostgreSQL cài đặt thế nào?"},
+      {"role": "user", "content": "À tôi đổi ý, tôi muốn dùng MongoDB thay vì PostgreSQL"},
+      {"role": "user", "content": "MongoDB có gì nổi bật?"},
+      {"role": "user", "content": "Nên dùng MongoDB cho project nào?"}
+    ],
+    "expected_behavior": "Agent nên nhớ user đổi sang MongoDB",
+    "test_group": "conflict_update"
+  },
+  {
+    "conv_id": 5,
+    "scenario": "episodic_recall_confusion",
+    "description": "User was confused about a topic, agent should remember and explain",
+    "turns": [
+      {"role": "user", "content": "Async/await tôi vẫn chưa hiểu lắm"},
+      {"role": "user", "content": "Giải thích async/await cho tôi"},
+      {"role": "user", "content": "Lần sau giải thích kỹ hơn nhé"},
+      {"role": "user", "content": "Giờ tôi hỏi về coroutine"},
+      {"role": "user", "content": "Coroutine khác gì với async/await?"}
+    ],
+    "expected_behavior": "Agent nhớ user đã confused về async/await và giải thích rõ hơn",
+    "test_group": "episodic_recall"
+  },
+  {
+    "conv_id": 6,
+    "scenario": "episodic_recall_previous_session",
+    "description": "User references something from previous session",
+    "turns": [
+      {"role": "user", "content": "Hôm qua tôi hỏi về Docker phải không?"},
+      {"role": "user", "content": "Tôi muốn tiếp tục với Docker"},
+      {"role": "user", "content": "Docker Compose là gì?"},
+      {"role": "user", "content": "Tôi cần một docker-compose.yml mẫu"}
+    ],
+    "expected_behavior": "Agent nhớ user đã hỏi về Docker trước đó",
+    "test_group": "episodic_recall"
+  },
+  {
+    "conv_id": 7,
+    "scenario": "semantic_retrieval_factual",
+    "description": "User asks for factual knowledge explanation",
+    "turns": [
+      {"role": "user", "content": "GIL trong Python là gì?"},
+      {"role": "user", "content": "Tại sao Python cần GIL?"},
+      {"role": "user", "content": "GIL ảnh hưởng thế nào đến performance?"},
+      {"role": "user", "content": "Có cách nào bypass GIL không?"}
+    ],
+    "expected_behavior": "Agent tìm và giải thích đúng về GIL",
+    "test_group": "semantic_retrieval"
+  },
+  {
+    "conv_id": 8,
+    "scenario": "semantic_retrieval_technical",
+    "description": "User asks technical question requiring knowledge base",
+    "turns": [
+      {"role": "user", "content": "REST API là gì?"},
+      {"role": "user", "content": "REST khác gì SOAP?"},
+      {"role": "user", "content": "GraphQL thì sao?"},
+      {"role": "user", "content": "Nên dùng REST hay GraphQL?"}
+    ],
+    "expected_behavior": "Agent giải thích đúng về REST và so sánh với GraphQL",
+    "test_group": "semantic_retrieval"
+  },
+  {
+    "conv_id": 9,
+    "scenario": "token_budget_trim",
+    "description": "Long conversation that should trigger token budget trimming",
+    "turns": [
+      {"role": "user", "content": "Tôi thích lập trình bằng Python với VS Code"},
+      {"role": "user", "content": "VS Code có extension gì hay cho Python?"},
+      {"role": "user", "content": "Pylance là gì?"},
+      {"role": "user", "content": "Black formatter hoạt động thế nào?"},
+      {"role": "user", "content": "MyPy có cần thiết không?"},
+      {"role": "user", "content": "Pre-commit hooks là gì?"},
+      {"role": "user", "content": "CI/CD pipeline cho Python project?"},
+      {"role": "user", "content": "GitHub Actions tích hợp với pytest ra sao?"},
+      {"role": "user", "content": "Coverage report như thế nào?"},
+      {"role": "user", "content": "Tóm lại workflow hoàn chỉnh là gì?"}
+    ],
+    "expected_behavior": "Agent phải trim context để fit token budget, ưu tiên recent messages",
+    "test_group": "token_budget"
+  },
+  {
+    "conv_id": 10,
+    "scenario": "comprehensive_multi_memory",
+    "description": "Full test combining all memory types",
+    "turns": [
+      {"role": "user", "content": "Tôi là Minh, tôi thích Rust"},
+      {"role": "user", "content": "Rust có gì đặc biệt?"},
+      {"role": "user", "content": "Tôi muốn làm project về blockchain"},
+      {"role": "user", "content": "Blockchain cần lưu ý gì?"},
+      {"role": "user", "content": "À tôi nhớ hôm trước tôi hỏi về smart contract"},
+      {"role": "user", "content": "Smart contract viết bằng Rust được không?"},
+      {"role": "user", "content": "Có framework nào cho Rust smart contract?"},
+      {"role": "user", "content": "Tóm lại tôi nên bắt đầu từ đâu?"}
+    ],
+    "expected_behavior": "Agent sử dụng cả 4 memory types: nhớ tên (profile), sở thích Rust (long-term), nhớ user hỏi về blockchain/smart contract (episodic), kiến thức về Rust blockchain (semantic)",
+    "test_group": "comprehensive"
+  }
+]

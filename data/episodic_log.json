@@ -1,0 +1,281 @@
+[
+  {
+    "id": "fe3f7a31-4ff2-4f5a-a72d-2347ff9932bb",
+    "user_id": "test_user",
+    "timestamp": "2026-04-24T12:04:33.576176",
+    "event": "User was confused about async/await",
+    "metadata": {
+      "topic": "python"
+    }
+  },
+  {
+    "id": "0c97e182-e7c9-46c0-9801-d9197240b228",
+    "user_id": "test_user",
+    "timestamp": "2026-04-24T12:19:24.577457",
+    "event": "User was confused about async/await",
+    "metadata": {
+      "topic": "python"
+    }
+  },
+  {
+    "id": "f1199219-867c-4dbb-8776-c1a0bd80d7c0",
+    "user_id": "bench_1",
+    "timestamp": "2026-04-24T12:23:12.347148",
+    "event": "User: T\u00f4i mu\u1ed1n t\u1ea1o m\u1ed9t Flask app \u0111\u01a1n gi\u1ea3n",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "b70f03e2-380e-4871-a4ef-0d161ed88913",
+    "user_id": "bench_1",
+    "timestamp": "2026-04-24T12:23:12.347677",
+    "event": "User: Gi\u1ea3i th\u00edch c\u00e1ch c\u00e0i \u0111\u1eb7t Flask cho t\u00f4i",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "d427cd6f-67a7-4ebb-9226-3d14842093aa",
+    "user_id": "bench_2",
+    "timestamp": "2026-04-24T12:23:12.348216",
+    "event": "User: T\u00f4i th\u00edch d\u00f9ng Python h\u01a1n Java",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "8e2f2e4a-7871-4d54-b729-7c5ef5dca317",
+    "user_id": "bench_2",
+    "timestamp": "2026-04-24T12:23:12.348437",
+    "event": "User: T\u00f4i mu\u1ed1n h\u1ecdc th\u00eam v\u1ec1 microservices",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "016fb79d-2dad-43db-9bee-c09f4f6d5265",
+    "user_id": "bench_3",
+    "timestamp": "2026-04-24T12:23:12.348830",
+    "event": "User: T\u00f4i d\u1ecb \u1ee9ng s\u1eefa b\u00f2",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "d6252f3f-9cef-4c60-bd9e-e692f60f5367",
+    "user_id": "bench_3",
+    "timestamp": "2026-04-24T12:23:12.349140",
+    "event": "User: \u00c0 nh\u1ea7m, t\u00f4i d\u1ecb \u1ee9ng \u0111\u1eadu n\u00e0nh ch\u1ee9 kh\u00f4ng ph\u1ea3i s\u1eefa b\u00f2",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "a1262b67-1924-4f3e-9b82-6cc10ab80a3a",
+    "user_id": "bench_4",
+    "timestamp": "2026-04-24T12:23:12.349601",
+    "event": "User: T\u00f4i mu\u1ed1n d\u00f9ng PostgreSQL cho database",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "42b4aea4-7e76-4075-80a6-8b88bceee9db",
+    "user_id": "bench_4",
+    "timestamp": "2026-04-24T12:23:12.349854",
+    "event": "User: \u00c0 t\u00f4i \u0111\u1ed5i \u00fd, t\u00f4i mu\u1ed1n d\u00f9ng MongoDB thay v\u00ec PostgreSQL",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "44b31ae5-2cff-4c89-a3b4-08fa032a8df7",
+    "user_id": "bench_5",
+    "timestamp": "2026-04-24T12:23:12.350287",
+    "event": "User: Gi\u1ea3i th\u00edch async/await cho t\u00f4i",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "b93fd309-c830-481f-8eb1-2d9b629e4215",
+    "user_id": "bench_5",
+    "timestamp": "2026-04-24T12:23:12.350588",
+    "event": "User: L\u1ea7n sau gi\u1ea3i th\u00edch k\u1ef9 h\u01a1n nh\u00e9",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "36608f03-00a2-4159-9591-064956075e1d",
+    "user_id": "bench_6",
+    "timestamp": "2026-04-24T12:23:12.351125",
+    "event": "User: T\u00f4i mu\u1ed1n ti\u1ebfp t\u1ee5c v\u1edbi Docker",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "81b88295-1e44-46b4-af7e-13e448e8bcd9",
+    "user_id": "bench_9",
+    "timestamp": "2026-04-24T12:23:12.352499",
+    "event": "User: T\u00f4i th\u00edch l\u1eadp tr\u00ecnh b\u1eb1ng Python v\u1edbi VS Code",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "cf3baf23-5413-4a5f-ba09-93747be6a5f6",
+    "user_id": "bench_10",
+    "timestamp": "2026-04-24T12:23:12.353549",
+    "event": "User: T\u00f4i l\u00e0 Minh, t\u00f4i th\u00edch Rust",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "c916290c-f59d-4ad8-a717-2a933db51295",
+    "user_id": "bench_10",
+    "timestamp": "2026-04-24T12:23:12.353808",
+    "event": "User: T\u00f4i mu\u1ed1n l\u00e0m project v\u1ec1 blockchain",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "ca3cf615-80da-4e48-b365-e9b0051e5656",
+    "user_id": "test_user",
+    "timestamp": "2026-04-24T12:24:33.514432",
+    "event": "User was confused about async/await",
+    "metadata": {
+      "topic": "python"
+    }
+  },
+  {
+    "id": "c8842124-585d-4ace-bb05-29730c335a68",
+    "user_id": "bench_1",
+    "timestamp": "2026-04-24T12:24:41.128595",
+    "event": "User: T\u00f4i mu\u1ed1n t\u1ea1o m\u1ed9t Flask app \u0111\u01a1n gi\u1ea3n",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "ec66e2bb-077a-492d-b500-41dc48bfc24d",
+    "user_id": "bench_1",
+    "timestamp": "2026-04-24T12:24:41.129051",
+    "event": "User: Gi\u1ea3i th\u00edch c\u00e1ch c\u00e0i \u0111\u1eb7t Flask cho t\u00f4i",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "c5128a92-298c-4ae9-81c1-710053a46201",
+    "user_id": "bench_2",
+    "timestamp": "2026-04-24T12:24:41.129682",
+    "event": "User: T\u00f4i th\u00edch d\u00f9ng Python h\u01a1n Java",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "27a20dc7-253f-4877-8f9a-436418ee5bd2",
+    "user_id": "bench_2",
+    "timestamp": "2026-04-24T12:24:41.130174",
+    "event": "User: T\u00f4i mu\u1ed1n h\u1ecdc th\u00eam v\u1ec1 microservices",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "b0f1063b-0692-4bed-b7a0-669438636790",
+    "user_id": "bench_3",
+    "timestamp": "2026-04-24T12:24:41.130687",
+    "event": "User: T\u00f4i d\u1ecb \u1ee9ng s\u1eefa b\u00f2",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "5cfb7c53-989d-4352-9c16-f7826c508000",
+    "user_id": "bench_3",
+    "timestamp": "2026-04-24T12:24:41.131050",
+    "event": "User: \u00c0 nh\u1ea7m, t\u00f4i d\u1ecb \u1ee9ng \u0111\u1eadu n\u00e0nh ch\u1ee9 kh\u00f4ng ph\u1ea3i s\u1eefa b\u00f2",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "e2a34c0f-7956-4821-b6ae-823e420a7ec9",
+    "user_id": "bench_4",
+    "timestamp": "2026-04-24T12:24:41.131625",
+    "event": "User: T\u00f4i mu\u1ed1n d\u00f9ng PostgreSQL cho database",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "e62eb734-8f57-4a35-bd01-668c42463e93",
+    "user_id": "bench_4",
+    "timestamp": "2026-04-24T12:24:41.132162",
+    "event": "User: \u00c0 t\u00f4i \u0111\u1ed5i \u00fd, t\u00f4i mu\u1ed1n d\u00f9ng MongoDB thay v\u00ec PostgreSQL",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "93d2a26d-2c88-4aff-97b1-c361a4555043",
+    "user_id": "bench_5",
+    "timestamp": "2026-04-24T12:24:41.132735",
+    "event": "User: Gi\u1ea3i th\u00edch async/await cho t\u00f4i",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "6d82f752-ef60-4e7d-829b-edfa05f7a789",
+    "user_id": "bench_5",
+    "timestamp": "2026-04-24T12:24:41.133127",
+    "event": "User: L\u1ea7n sau gi\u1ea3i th\u00edch k\u1ef9 h\u01a1n nh\u00e9",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "ee363cc1-e607-4382-a4b6-f717d5e57d90",
+    "user_id": "bench_6",
+    "timestamp": "2026-04-24T12:24:41.133852",
+    "event": "User: T\u00f4i mu\u1ed1n ti\u1ebfp t\u1ee5c v\u1edbi Docker",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "addd9af6-f24a-447d-84dd-156564547ae9",
+    "user_id": "bench_9",
+    "timestamp": "2026-04-24T12:24:41.135318",
+    "event": "User: T\u00f4i th\u00edch l\u1eadp tr\u00ecnh b\u1eb1ng Python v\u1edbi VS Code",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "658193fa-ac9b-4a6a-921c-c1870e1711ae",
+    "user_id": "bench_10",
+    "timestamp": "2026-04-24T12:24:41.137483",
+    "event": "User: T\u00f4i l\u00e0 Minh, t\u00f4i th\u00edch Rust",
+    "metadata": {
+      "type": "conversation"
+    }
+  },
+  {
+    "id": "db818632-335b-4a38-a3ab-452f8a99f19b",
+    "user_id": "bench_10",
+    "timestamp": "2026-04-24T12:24:41.137891",
+    "event": "User: T\u00f4i mu\u1ed1n l\u00e0m project v\u1ec1 blockchain",
+    "metadata": {
+      "type": "conversation"
+    }
+  }
+]
