@@ -215,7 +215,7 @@ def run_benchmark():
         agent_kwargs={
             "user_id": "benchmark_user",
             "token_budget": 2000,
-            "model_name": "gpt-3.5-turbo",
+            "model_name": "openai/gpt-oss-20b",
             "episodic_filepath": "data/episodic_log.json",
             "chroma_persist_dir": "./chroma_db",
             "redis_url": os.getenv("REDIS_URL", "redis://localhost:6379")

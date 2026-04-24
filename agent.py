@@ -127,7 +127,7 @@ class MultiMemoryAgent:
         self,
         user_id: str = "default_user",
         token_budget: int = 2000,
-        model_name: str = "gpt-3.5-turbo",
+        model_name: str = "openai/gpt-oss-20b",
         episodic_filepath: str = "data/episodic_log.json",
         chroma_persist_dir: str = "./chroma_db",
         redis_url: str = "redis://localhost:6379"
@@ -138,7 +138,7 @@ class MultiMemoryAgent:
         Args:
             user_id: Unique user identifier
             token_budget: Maximum tokens for memory context
-            model_name: OpenAI model to use
+            model_name: OpenAI model to use (default: NVIDIA API model)
             episodic_filepath: Path for episodic memory JSON
             chroma_persist_dir: Directory for ChromaDB
             redis_url: Redis connection URL
@@ -170,8 +170,14 @@ class MultiMemoryAgent:
         # Initialize conflict handler for profile updates
         self.conflict_handler = ConflictHandler(self.long_term)
 
-        # Initialize LLM
-        self.llm = ChatOpenAI(model=model_name, temperature=0.7)
+        # Initialize LLM with NVIDIA API
+        self.llm = ChatOpenAI(
+            model=model_name,
+            temperature=1.0,
+            max_tokens=4096,
+            base_url="https://integrate.api.nvidia.com/v1",
+            api_key=os.environ.get("NVIDIA_API_KEY", "")
+        )
 
         # Build the graph
         self.graph = self._build_graph()

@@ -36,12 +36,13 @@
 
 ---
 
-## Summary Metrics (từ kết quả chạy thực tế)
+## Summary Metrics (từ kết quả chạy LLM thực tế - NVIDIA gpt-oss-20b)
 
 | Metric | With Memory | Without Memory | Improvement |
 |--------|-------------|----------------|-------------|
-| Avg context length | 304 chars | 38 chars | +711.2% |
-| Memory types used (conv #10) | 4/4 | 1/4 | +300% |
+| Avg Tokens/Conversation | 6110.8 | 5365.5 | +13.9% |
+| Memory Hit Rate | 10/10 | N/A | — |
+| Conversations Tested | 10 | 10 | — |
 | Conflict resolution | ✅ Đúng | N/A | — |
 
 ### Memory Hit Rate Analysis (thực tế)
